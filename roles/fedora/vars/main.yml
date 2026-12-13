@@ -5,6 +5,7 @@ fedora_pkgs:
   - ripgrep
   - gcc
   - git
+  - golang
   - htop
   - luarocks
   - mercurial
