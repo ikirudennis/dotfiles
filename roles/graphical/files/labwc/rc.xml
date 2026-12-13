@@ -16,7 +16,7 @@
   </placement>
 
   <theme>
-    <name>Vent</name>
+    <name>labAdwaita-Papirus-dark</name>
     <cornerRadius>8</cornerRadius>
     <dropShadows>yes</dropShadows>
     <font place="ActiveWindow">

@@ -41,3 +41,22 @@
     dest: ~/.cache/dburke/KvLibadwaita
     version: main
   notify: copy KvLibadwaita files
+- name: clone labwc-themes repository
+  ansible.builtin.git:
+    repo: "{{ fedora_labwc_themes_repo }}"
+    dest: "{{ fedora_labwc_themes_dest }}"
+    version: master
+- name: find labwc theme directories
+  ansible.builtin.find:
+    paths: "{{ fedora_labwc_themes_dest }}"
+    file_type: directory
+    patterns: "labwc"
+    recurse: true
+    depth: 2
+  register: fedora_labwc_themes_find
+- name: symlink labwc themes to ~/.local/share/themes
+  ansible.builtin.file:
+    path: "~/.local/share/themes/{{ (item.path | dirname) | basename }}"
+    src: "{{ item.path | dirname }}"
+    state: link
+  loop: "{{ fedora_labwc_themes_find.files }}"

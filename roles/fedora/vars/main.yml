@@ -90,3 +90,5 @@ fedora_copr_repos:
   - wef/wlogout
 fedora_flatpaks:
   - com.saivert.pwvucontrol
+fedora_labwc_themes_repo: "https://github.com/labwc/labwc-themes.git"
+fedora_labwc_themes_dest: "~/.cache/dburke/labwc-themes"
