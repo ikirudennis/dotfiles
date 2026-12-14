@@ -132,11 +132,6 @@
     path: ~/.local/share/themes/Materia-dark
     src: "{{ ansible_facts['env'].PWD }}/roles/graphical/files/themes/Materia-dark"
     state: link
-- name: symlink Vent theme directory
-  ansible.builtin.file:
-    path: ~/.local/share/themes/Vent
-    src: "{{ ansible_facts['env'].PWD }}/roles/graphical/files/themes/Vent"
-    state: link
 - name: ensure gtk-3.0 config directory exists
   ansible.builtin.file:
     path: ~/.config/gtk-3.0
