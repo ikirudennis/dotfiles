@@ -14,6 +14,8 @@ Vagrant.configure("2") do |config|
   # boxes at https://vagrantcloud.com/search.
   config.vm.box = "fedora-45-cloud-base"
   config.vm.box_url = "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/x86_64/images/Fedora-Cloud-Base-Vagrant-libvirt-45-1.4.x86_64.vagrant.libvirt.box"
+  # config.vm.box = "rockylinux/9"
+  # config.vm.box_url = "https://dl.rockylinux.org/pub/rocky/9.9/images/x86_64/Rocky-9-Vagrant-Libvirt.latest.x86_64.vagrant.libvirt.box"
 
   # Disable automatic box update checking. If you disable this, then
   # boxes will only be checked for updates when the user runs
@@ -75,6 +77,11 @@ Vagrant.configure("2") do |config|
   # documentation for more information about their specific syntax and use.
   #config.vm.provision "shell", inline: <<-SHELL
     # insert shell provisioning commands here
+    #
+    # The below is needed for Rocky Linux boxes. Currently, they start up with
+    # `graphical.target` as the default. And the current stance for our Rocky
+    # Linux needs is as a server-only non-graphical environment.
+    #sudo systemctl set-default multi-user.target
   #SHELL
 
   # Run Ansible from the Vagrant VM

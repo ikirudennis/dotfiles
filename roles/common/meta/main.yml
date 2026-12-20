@@ -60,7 +60,7 @@ dependencies:
   - role: graphical
     tags: graphical
   - role: fedora
-    when: ansible_facts['distribution'] == 'Fedora'
+    when: ansible_facts['distribution'] in ('Fedora', 'Rocky')
   - role: macos
     when: ansible_facts['distribution'] == 'MacOSX'
   - role: pip
